@@ -564,7 +564,7 @@ const FormStep = ({ onSubmit }) => {
         </div>
 
         <div className="form-card" style={{
-          background: "#fff", borderRadius: 24, padding: "40px 36px",
+          background: "#fff", borderRadius: 20, padding: "40px 36px",
           border: "1px solid rgba(0,0,0,0.06)",
           boxShadow: "0 4px 24px rgba(0,0,0,0.04)",
         }}>
@@ -976,14 +976,14 @@ const Result = ({ formData, onReset }) => {
       minHeight: "100vh", paddingTop: 100, paddingBottom: 100,
       background: "#F5F5F7",
     }}>
-      <div style={{
+      <div className="cert-outer" style={{
         maxWidth: 680, margin: "0 auto", padding: "0 24px",
         opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(24px)",
         transition: "all 0.9s cubic-bezier(0.16, 1, 0.3, 1)",
       }}>
 
         {/* ── Certificate Header ── */}
-        <div style={{ textAlign: "center", marginBottom: 48 }}>
+        <div className="cert-header" style={{ textAlign: "center", marginBottom: 48 }}>
           <p style={{
             fontFamily: F, fontSize: 14, fontWeight: 600, color: HANA.primary,
             letterSpacing: "0.08em", marginBottom: 12, textTransform: "uppercase",
@@ -1277,7 +1277,7 @@ export default function App() {
           .nav-bar { padding: 10px 16px !important; }
           .nav-steps { display: none !important; }
 
-          /* Landing Hero - mobile optimized */
+          /* Landing Hero */
           .hero-wrapper {
             min-height: 100svh !important;
             justify-content: flex-start !important;
@@ -1296,43 +1296,77 @@ export default function App() {
           .hero-buttons { flex-direction: column !important; gap: 10px !important; padding: 0 12px !important; }
           .hero-buttons button { width: 100% !important; padding: 15px 32px !important; font-size: 15px !important; border-radius: 14px !important; }
           .hero-scroll-indicator { display: none !important; }
-
-          /* Hide gradient orbs on mobile to prevent overflow */
           .hero-orb { display: none !important; }
 
           /* Features */
-          .features-section { padding: 60px 20px 50px !important; }
-          .features-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
-          .features-card { padding: 28px 20px !important; }
+          .features-section { padding: 60px 16px 50px !important; }
+          .features-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+          .features-card { padding: 24px 20px !important; border-radius: 16px !important; }
 
           /* Process Flow */
-          .flow-section { padding: 60px 20px 60px !important; }
-          .flow-grid { grid-template-columns: 1fr 1fr !important; gap: 20px !important; }
+          .flow-section { padding: 60px 16px 60px !important; }
+          .flow-grid { grid-template-columns: 1fr 1fr !important; gap: 16px !important; }
           .flow-line { display: none !important; }
           .flow-title { margin-bottom: 40px !important; }
 
           /* ESG */
-          .esg-section { padding: 60px 20px 80px !important; }
+          .esg-section { padding: 60px 16px 80px !important; }
 
-          /* Form */
-          .form-container { padding: 0 12px 60px !important; }
-          .form-card { padding: 24px 16px !important; }
+          /* ── Form: 가로폭 꽉 차게 ── */
+          .form-container {
+            padding: 0 0 60px !important;
+            max-width: 100% !important;
+          }
+          .form-card {
+            padding: 28px 20px !important;
+            border-radius: 0 !important;
+            border-left: none !important;
+            border-right: none !important;
+            box-shadow: none !important;
+          }
           .form-grid-2col { grid-template-columns: 1fr !important; }
 
-          /* Analysis Loading */
-          .loading-container { padding: 0 16px !important; }
-          .loading-card { padding: 24px 18px !important; }
+          /* ── Loading: 가로폭 꽉 차게 ── */
+          .loading-container {
+            padding: 0 20px !important;
+            max-width: 100% !important;
+          }
+          .loading-card {
+            padding: 24px 20px !important;
+            border-radius: 16px !important;
+          }
 
-          /* Result Certificate */
+          /* ── Result: 가로폭 꽉 차게 ── */
+          .cert-outer {
+            max-width: 100% !important;
+            padding: 0 !important;
+          }
           .cert-header-title { font-size: 24px !important; }
-          .cert-card { padding: 32px 20px 28px !important; }
-          .cert-score { font-size: 60px !important; }
+          .cert-header { padding: 0 20px !important; }
+          .cert-card {
+            padding: 28px 20px 24px !important;
+            border-radius: 0 !important;
+            border-left: none !important;
+            border-right: none !important;
+            box-shadow: none !important;
+            margin-bottom: 8px !important;
+          }
+          .cert-score { font-size: 64px !important; }
           .cert-financial { grid-template-columns: 1fr 1fr !important; }
-          .cert-financial-value { font-size: 22px !important; }
           .cert-holder-info { gap: 20px !important; }
-          .cert-products { padding: 28px 20px !important; }
-          .cert-actions { flex-direction: column !important; }
-          .cert-actions button { width: 100% !important; }
+          .cert-products {
+            padding: 28px 20px !important;
+            border-radius: 0 !important;
+            border-left: none !important;
+            border-right: none !important;
+            box-shadow: none !important;
+            margin-bottom: 8px !important;
+          }
+          .cert-actions {
+            flex-direction: column !important;
+            padding: 0 20px !important;
+          }
+          .cert-actions button { width: 100% !important; border-radius: 14px !important; }
           .cert-verify-grid { grid-template-columns: 1fr !important; }
         }
 
@@ -1340,9 +1374,9 @@ export default function App() {
           .hero-title { font-size: 28px !important; }
           .hero-sub { font-size: 13px !important; }
           .flow-grid { grid-template-columns: 1fr !important; }
-          .cert-score { font-size: 48px !important; }
+          .cert-score { font-size: 52px !important; }
           .cert-financial { grid-template-columns: 1fr !important; border: none !important; }
-          .cert-financial > div { border-right: none !important; border-bottom: 1px solid #F0F0F0 !important; }
+          .cert-financial > div { border-right: none !important; border-bottom: 1px solid #F0F0F0 !important; padding: 16px 0 !important; }
         }
       `}</style>
 
