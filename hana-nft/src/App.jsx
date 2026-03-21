@@ -36,9 +36,9 @@ const BrandLogo = () => (
 const Nav = ({ step }) => (
   <nav className="nav-bar" style={{
     position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
-    background: "rgba(255,255,255,0.95)",
-    backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)",
-    borderBottom: "1px solid #E8E8ED",
+    background: "rgba(255,255,255,0.55)",
+    backdropFilter: "saturate(180%) blur(20px)", WebkitBackdropFilter: "saturate(180%) blur(20px)",
+    borderBottom: "1px solid rgba(0,0,0,0.04)",
     padding: "12px 40px", display: "flex", alignItems: "center", justifyContent: "space-between",
   }}>
     <BrandLogo />
@@ -172,7 +172,7 @@ const Landing = ({ onStart }) => {
       <section className="hero-wrapper" style={{
         minHeight: "100svh", display: "flex", flexDirection: "column",
         alignItems: "center", justifyContent: "center", position: "relative",
-        overflow: "hidden", background: "#000", paddingTop: 52,
+        overflow: "hidden", background: "#000",
       }}>
         {/* Subtle gradient orbs */}
         <div className="hero-orb" style={{
@@ -256,21 +256,6 @@ const Landing = ({ onStart }) => {
           </div>
         </div>
 
-        {/* Scroll indicator */}
-        <div className="hero-scroll-indicator" style={{
-          position: "absolute", bottom: 40, left: "50%", transform: "translateX(-50%)",
-          opacity: heroVisible ? 0.4 : 0, transition: "opacity 1.5s ease 0.8s",
-        }}>
-          <div style={{
-            width: 24, height: 40, borderRadius: 12, border: "2px solid rgba(255,255,255,0.3)",
-            display: "flex", justifyContent: "center", paddingTop: 8,
-          }}>
-            <div style={{
-              width: 3, height: 8, borderRadius: 2, background: "rgba(255,255,255,0.5)",
-              animation: "scrollDot 2s ease-in-out infinite",
-            }} />
-          </div>
-        </div>
       </section>
 
       {/* ── Features Section ── */}
@@ -479,12 +464,6 @@ const Landing = ({ onStart }) => {
         </div>
       </section>
 
-      <style>{`
-        @keyframes scrollDot {
-          0%, 100% { opacity: 0.5; transform: translateY(0); }
-          50% { opacity: 1; transform: translateY(8px); }
-        }
-      `}</style>
     </div>
   );
 };
@@ -1365,7 +1344,7 @@ export default function App() {
         }
       `}</style>
 
-      <Nav step={step} />
+      {step > 0 && <Nav step={step} />}
 
       {step === 0 && (
         <Landing onStart={() => { setStep(1); window.scrollTo(0, 0); }} />
