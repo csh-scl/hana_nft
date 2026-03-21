@@ -218,7 +218,7 @@ const Landing = ({ onStart }) => {
             lineHeight: 1.7, color: "rgba(255,255,255,0.55)", maxWidth: 520,
             margin: "0 auto 52px", fontWeight: 300,
           }}>
-            학점, 프로젝트, 인턴 경험 등 역량 데이터를 AI가 분석하여
+            학점, 프로젝트, 인턴 경험 등 역량 데이터를 AI가 분석하여<br />
             NFT 기반 디지털 신용 점수를 발급합니다.
           </p>
 
@@ -444,8 +444,8 @@ const Landing = ({ onStart }) => {
             color: "rgba(255,255,255,0.5)", lineHeight: 1.8,
             margin: "0 auto 56px", fontWeight: 300,
           }}>
-            금융 소외 청년층의 접근성을 확대하고,
-            AI 평가 근거 제공 및 블록체인 기반 검증으로
+            금융 소외 청년층의 접근성을 확대하고,<br />
+            AI 평가 근거 제공 및 블록체인 기반 검증으로<br />
             평가 투명성을 강화합니다.
           </p>
           <button
