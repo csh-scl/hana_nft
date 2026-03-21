@@ -1020,7 +1020,7 @@ const Result = ({ formData, onReset }) => {
 
           {/* Holder info */}
           <div style={{ marginBottom: 44 }}>
-            <div className="cert-holder-info" style={{ display: "flex", gap: 32, flexWrap: "wrap" }}>
+            <div className="cert-holder-info" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", textAlign: "center" }}>
               {[
                 { label: "성명", value: formData.name },
                 { label: "소속", value: formData.university },
