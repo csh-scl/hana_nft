@@ -488,10 +488,11 @@ const FormStep = ({ onSubmit }) => {
   const F = "'Noto Sans KR', sans-serif";
 
   const inputStyle = {
-    width: "100%", padding: "14px 16px", borderRadius: 12, fontSize: 14,
+    width: "100%", padding: "14px 16px", borderRadius: 12, fontSize: 16,
     border: `1.5px solid ${HANA.grayBorder}`, fontFamily: F,
     outline: "none", transition: "border-color 0.2s", background: "#fff",
-    boxSizing: "border-box",
+    boxSizing: "border-box", color: "#1D1D1F",
+    WebkitAppearance: "none", WebkitTextFillColor: "#1D1D1F", opacity: 1,
   };
 
   const labelStyle = {
@@ -1266,6 +1267,7 @@ export default function App() {
       <style>{`
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html, body { overflow-x: hidden; width: 100%; }
+        input, select, textarea { color: #1D1D1F !important; -webkit-text-fill-color: #1D1D1F !important; opacity: 1 !important; font-size: 16px !important; }
         input:focus, select:focus { border-color: ${HANA.primary} !important; box-shadow: 0 0 0 3px ${HANA.primary}15; }
         ::selection { background: ${HANA.primary}30; }
 
@@ -1313,8 +1315,8 @@ export default function App() {
           .esg-section { padding: 60px 20px 80px !important; }
 
           /* Form */
-          .form-container { padding: 0 16px 60px !important; }
-          .form-card { padding: 28px 20px !important; }
+          .form-container { padding: 0 12px 60px !important; }
+          .form-card { padding: 24px 16px !important; }
           .form-grid-2col { grid-template-columns: 1fr !important; }
 
           /* Analysis Loading */
