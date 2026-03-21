@@ -167,20 +167,20 @@ const Landing = ({ onStart }) => {
   ];
 
   return (
-    <div style={{ background: "#FAFAFA" }}>
+    <div style={{ background: "#FAFAFA", overflowX: "hidden" }}>
       {/* ── Hero Section ── */}
-      <section style={{
-        minHeight: "100vh", display: "flex", flexDirection: "column",
+      <section className="hero-wrapper" style={{
+        minHeight: "100svh", display: "flex", flexDirection: "column",
         alignItems: "center", justifyContent: "center", position: "relative",
-        overflow: "hidden", background: "#000",
+        overflow: "hidden", background: "#000", paddingTop: 52,
       }}>
         {/* Subtle gradient orbs */}
-        <div style={{
+        <div className="hero-orb" style={{
           position: "absolute", top: "10%", left: "15%", width: 500, height: 500,
           borderRadius: "50%", background: `radial-gradient(circle, ${HANA.primary}18, transparent 70%)`,
           filter: "blur(80px)", pointerEvents: "none",
         }} />
-        <div style={{
+        <div className="hero-orb" style={{
           position: "absolute", bottom: "5%", right: "10%", width: 400, height: 400,
           borderRadius: "50%", background: `radial-gradient(circle, ${HANA.accent}12, transparent 70%)`,
           filter: "blur(60px)", pointerEvents: "none",
@@ -422,7 +422,7 @@ const Landing = ({ onStart }) => {
         }}
       >
         {/* Gradient accent */}
-        <div style={{
+        <div className="hero-orb" style={{
           position: "absolute", top: "50%", left: "50%",
           transform: "translate(-50%, -50%)", width: 600, height: 600,
           borderRadius: "50%", background: `radial-gradient(circle, ${HANA.primary}15, transparent 70%)`,
@@ -1286,9 +1286,10 @@ export default function App() {
       <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
       <style>{`
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { overflow-x: hidden; width: 100%; }
+        html { scroll-behavior: smooth; }
         input:focus, select:focus { border-color: ${HANA.primary} !important; box-shadow: 0 0 0 3px ${HANA.primary}15; }
         ::selection { background: ${HANA.primary}30; }
-        html { scroll-behavior: smooth; }
 
         /* ── Mobile Responsive ── */
         @media (max-width: 768px) {
@@ -1296,28 +1297,31 @@ export default function App() {
           .nav-bar { padding: 10px 16px !important; }
           .nav-steps { display: none !important; }
 
-          /* Landing Hero */
-          .hero-section { padding: 0 20px !important; }
-          .hero-title { font-size: 36px !important; }
-          .hero-sub { font-size: 15px !important; }
+          /* Landing Hero - fix starting from middle */
+          .hero-section {
+            padding: 0 20px !important;
+          }
+          .hero-title { font-size: 32px !important; line-height: 1.2 !important; }
+          .hero-sub { font-size: 14px !important; margin-bottom: 36px !important; }
           .hero-buttons { flex-direction: column !important; gap: 10px !important; }
-          .hero-buttons button { width: 100% !important; }
+          .hero-buttons button { width: 100% !important; padding: 16px 32px !important; font-size: 15px !important; }
+
+          /* Hide gradient orbs on mobile to prevent overflow */
+          .hero-orb { display: none !important; }
 
           /* Features */
-          .features-section { padding: 80px 20px 60px !important; }
+          .features-section { padding: 60px 20px 50px !important; }
           .features-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
-          .features-card { padding: 32px 24px !important; }
-          .features-title { font-size: 28px !important; }
+          .features-card { padding: 28px 20px !important; }
 
           /* Process Flow */
-          .flow-section { padding: 80px 20px 80px !important; }
+          .flow-section { padding: 60px 20px 60px !important; }
           .flow-grid { grid-template-columns: 1fr 1fr !important; gap: 20px !important; }
           .flow-line { display: none !important; }
-          .flow-title { font-size: 28px !important; }
+          .flow-title { margin-bottom: 40px !important; }
 
           /* ESG */
-          .esg-section { padding: 80px 20px 100px !important; }
-          .esg-title { font-size: 28px !important; }
+          .esg-section { padding: 60px 20px 80px !important; }
 
           /* Form */
           .form-container { padding: 0 16px 60px !important; }
@@ -1342,7 +1346,8 @@ export default function App() {
         }
 
         @media (max-width: 480px) {
-          .hero-title { font-size: 28px !important; }
+          .hero-title { font-size: 26px !important; }
+          .hero-sub { font-size: 13px !important; }
           .flow-grid { grid-template-columns: 1fr !important; }
           .cert-score { font-size: 48px !important; }
           .cert-financial { grid-template-columns: 1fr !important; border: none !important; }
