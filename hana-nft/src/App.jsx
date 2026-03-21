@@ -192,7 +192,7 @@ const Landing = ({ onStart }) => {
           transform: heroVisible ? "translateY(0)" : "translateY(40px)",
           transition: "all 1.2s cubic-bezier(0.16, 1, 0.3, 1)",
         }}>
-          <p style={{
+          <p className="hero-subtitle" style={{
             fontFamily: "'Noto Sans KR', sans-serif", fontSize: 15, fontWeight: 500,
             color: HANA.accent, letterSpacing: "0.12em", marginBottom: 32,
             textTransform: "uppercase",
@@ -257,7 +257,7 @@ const Landing = ({ onStart }) => {
         </div>
 
         {/* Scroll indicator */}
-        <div style={{
+        <div className="hero-scroll-indicator" style={{
           position: "absolute", bottom: 40, left: "50%", transform: "translateX(-50%)",
           opacity: heroVisible ? 0.4 : 0, transition: "opacity 1.5s ease 0.8s",
         }}>
@@ -1287,7 +1287,6 @@ export default function App() {
       <style>{`
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html, body { overflow-x: hidden; width: 100%; }
-        html { scroll-behavior: smooth; }
         input:focus, select:focus { border-color: ${HANA.primary} !important; box-shadow: 0 0 0 3px ${HANA.primary}15; }
         ::selection { background: ${HANA.primary}30; }
 
@@ -1297,14 +1296,25 @@ export default function App() {
           .nav-bar { padding: 10px 16px !important; }
           .nav-steps { display: none !important; }
 
-          /* Landing Hero - fix starting from middle */
-          .hero-section {
-            padding: 0 20px !important;
+          /* Landing Hero - mobile optimized */
+          .hero-wrapper {
+            min-height: 100svh !important;
+            justify-content: flex-start !important;
+            padding-top: 0 !important;
           }
-          .hero-title { font-size: 32px !important; line-height: 1.2 !important; }
-          .hero-sub { font-size: 14px !important; margin-bottom: 36px !important; }
-          .hero-buttons { flex-direction: column !important; gap: 10px !important; }
-          .hero-buttons button { width: 100% !important; padding: 16px 32px !important; font-size: 15px !important; }
+          .hero-section {
+            padding: 0 24px !important;
+            margin-top: auto !important;
+            margin-bottom: auto !important;
+            padding-top: 60px !important;
+            padding-bottom: 80px !important;
+          }
+          .hero-subtitle { font-size: 12px !important; letter-spacing: 0.15em !important; margin-bottom: 20px !important; }
+          .hero-title { font-size: 34px !important; line-height: 1.25 !important; margin-bottom: 20px !important; }
+          .hero-sub { font-size: 14px !important; margin-bottom: 32px !important; line-height: 1.6 !important; }
+          .hero-buttons { flex-direction: column !important; gap: 10px !important; padding: 0 12px !important; }
+          .hero-buttons button { width: 100% !important; padding: 15px 32px !important; font-size: 15px !important; border-radius: 14px !important; }
+          .hero-scroll-indicator { display: none !important; }
 
           /* Hide gradient orbs on mobile to prevent overflow */
           .hero-orb { display: none !important; }
@@ -1346,7 +1356,7 @@ export default function App() {
         }
 
         @media (max-width: 480px) {
-          .hero-title { font-size: 26px !important; }
+          .hero-title { font-size: 28px !important; }
           .hero-sub { font-size: 13px !important; }
           .flow-grid { grid-template-columns: 1fr !important; }
           .cert-score { font-size: 48px !important; }
@@ -1364,7 +1374,7 @@ export default function App() {
         <FormStep onSubmit={(data) => { setFormData(data); setStep(2); window.scrollTo(0, 0); }} />
       )}
       {step === 2 && (
-        <AnalysisLoading formData={formData} onComplete={() => setStep(3)} />
+        <AnalysisLoading formData={formData} onComplete={() => { setStep(3); window.scrollTo(0, 0); }} />
       )}
       {step === 3 && (
         <Result formData={formData} onReset={() => { setStep(0); setFormData(null); window.scrollTo(0, 0); }} />
